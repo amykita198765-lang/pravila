@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070710">
+<title>Правила чата — официальные правила сообщества</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Ruslan+Display&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{
+ --bg:#070710;--panel:rgba(19,18,35,.78);--panel2:#111020;--line:rgba(169,130,255,.2);
+ --vio:#9b70ff;--vio2:#c7adff;--pink:#e1a6ff;--bone:#f7f3ff;--text:#e7e0f5;
+ --dim:#a69bbd;--gold:#e5c98b;--red:#ff8297;--amber:#f0cb78;
+ color-scheme:dark
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);
+ font:400 15px/1.75 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+ background:
+ radial-gradient(ellipse 75% 42% at 50% -8%,rgba(111,55,190,.34),transparent 72%),
+ radial-gradient(ellipse 60% 45% at 100% 55%,rgba(66,36,117,.16),transparent 70%),
+ radial-gradient(ellipse 65% 45% at 0% 90%,rgba(89,42,140,.18),transparent 70%),var(--bg);
+ padding:max(24px,env(safe-area-inset-top)) 17px max(36px,env(safe-area-inset-bottom))
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.13;
+ background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+ background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.embers{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-12px;border-radius:50%;background:#c9aaff;box-shadow:0 0 12px 2px #8c55ff;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.7}100%{transform:translate3d(25px,-110vh,0);opacity:0}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto}
+header{text-align:center;padding:12px 0 0}
+.arch{display:block;width:min(174px,46vw);margin:0 auto 2px;filter:drop-shadow(0 0 26px #8b5cf688)}
+.glow{transform-origin:100px 100px;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.78}50%{opacity:1}}
+h1{margin:8px 0 0;font:700 clamp(2.35rem,10vw,3.8rem)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.035em;color:var(--bone);
+ text-shadow:0 0 34px #9562ff66}
+.orn{display:flex;align-items:center;gap:14px;max-width:330px;margin:15px auto 0;color:var(--gold);font-size:13px;letter-spacing:.5em}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hello{max-width:590px;margin:22px auto 20px;text-align:center;color:#c9bfdc;font-size:14px;line-height:1.9}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 0 28px}
+details{position:relative;margin:14px 0;overflow:hidden;border:1px solid var(--line);border-radius:18px;
+ background:linear-gradient(145deg,rgba(29,24,49,.92),rgba(12,11,23,.9));
+ box-shadow:0 14px 38px #0005,inset 0 1px 0 #ffffff09;
+ backdrop-filter:blur(14px);transition:border-color .25s,transform .25s,box-shadow .25s}
+details:hover{border-color:rgba(177,139,255,.42);box-shadow:0 18px 42px #0007,0 0 25px #8150d51a}
+details[open]{border-color:rgba(177,139,255,.34)}
+summary{display:flex;align-items:center;gap:14px;padding:17px 19px;cursor:pointer;list-style:none;min-height:76px;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;flex:none;margin-left:auto;border-right:2px solid var(--vio2);border-bottom:2px solid var(--vio2);transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.num{position:relative;flex:none;display:grid;place-items:center;width:39px;height:39px;border:1px solid #a77cff66;border-radius:12px;
+ background:linear-gradient(145deg,#5832a0aa,#24183e);color:#e6d6ff;font:800 11px 'Manrope',sans-serif;letter-spacing:.04em;box-shadow:inset 0 0 14px #b58aff20,0 0 18px #804de522}
+h2{margin:0;color:var(--bone);font:700 clamp(15px,3.8vw,17px)/1.35 'Manrope',sans-serif;letter-spacing:-.02em}
+.ic{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:5px;color:var(--vio2);vertical-align:-4px}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none;margin:0 19px;padding:3px 0 12px;border-top:1px solid rgba(169,130,255,.16)}
+li{display:flex;align-items:flex-start;gap:13px;padding:13px 0;color:var(--bone);font-size:13.5px;line-height:1.75}
+li+li{border-top:1px solid rgba(255,255,255,.055)}
+li b{flex:none;min-width:31px;padding-top:1px;color:var(--vio2);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+li div{min-width:0}
+.pen{display:inline-flex;align-items:center;gap:6px;margin:7px 5px 0 0;padding:3px 10px;border:1px solid;border-radius:999px;font:700 10px/1.55 'Manrope',sans-serif;letter-spacing:.025em}
+.pen::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.mute{color:var(--amber);border-color:#b78c3c55;background:#8b64201c}
+.ban{color:var(--red);border-color:#d94d6b66;background:#a3223d22}
+.extra{margin:0 19px;padding:3px 0 18px;color:#ded5ed;font-size:13px;line-height:1.8}
+.extra p{margin:10px 0}
+.note{color:var(--dim);font-size:12px}
+.contact{display:inline-flex;align-items:center;gap:9px;margin:5px 0 8px;padding:10px 17px;border:1px solid #a47aff77;border-radius:12px;
+ background:linear-gradient(135deg,#673bb4,#39215f);color:#fff;text-decoration:none;font-weight:800;font-size:13px;
+ box-shadow:0 7px 22px #6335ad44;transition:transform .2s,box-shadow .2s}
+.contact::before{content:"↗";font-size:16px}
+.contact:hover{transform:translateY(-2px);box-shadow:0 10px 28px #7545c766}
+.seal{margin-top:30px;padding:24px 20px;text-align:center;border:1px solid var(--line);border-radius:18px;
+ background:linear-gradient(145deg,rgba(29,24,49,.9),rgba(12,11,23,.9));box-shadow:0 14px 38px #0005}
+.seal .orn{margin:0 auto}
+.seal p{margin:14px 0 0;color:var(--bone);font-size:13px;font-weight:700;line-height:1.8}
+@media(max-width:480px){
+ body{padding-left:13px;padding-right:13px}
+ summary{padding:15px 14px;gap:11px;min-height:68px}
+ .num{width:35px;height:35px;border-radius:10px}
+ ul{margin-left:14px;margin-right:14px}
+ li{gap:9px;font-size:13px}
+ .extra{margin-left:14px;margin-right:14px}
+ .hello{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.embers{display:none}}
+</style>
+</head>
+<body>
+<div class="embers" id="embers" aria-hidden="true"></div>
+<main>
+<header>
+  <svg class="arch" viewBox="0 0 200 204" aria-hidden="true">
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#c4a8ff"/><stop offset=".5" stop-color="#6d28d9"/><stop offset="1" stop-color="#14052b"/></radialGradient></defs>
+    <path d="M14 202V98C14 52 62 22 100 4c38 18 86 48 86 94v104z" fill="#07030d" stroke="#c2a468" stroke-width="1.6"/>
+    <path d="M28 202V100C28 62 68 36 100 20c32 16 72 42 72 80v102z" fill="none" stroke="#5b4a8a"/>
+    <circle class="glow" cx="100" cy="100" r="40" fill="url(#g)"/>
+    <g stroke="#c2a468" fill="none" stroke-width="1.2"><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="15"/><path d="M100 60v80M60 100h80M72 72l56 56M128 72L72 128"/></g>
+    <circle cx="100" cy="100" r="5" fill="#e6dccb"/>
+    <path d="M100 150v52M82 168h36" stroke="#c2a468" stroke-width="2"/>
+  </svg>
+  <h1>Правила чата</h1>
+  <div class="orn" aria-hidden="true">✦</div>
+</header>
+<p class="hello">Добро пожаловать! Перед общением обязательно ознакомьтесь с правилами данного чата. Незнание правил не освобождает от ответственности за их нарушение.</p>
+<div class="legend"><span class="pen mute">мут или предупреждение</span><span class="pen ban">возможен бан</span></div>
+<div id="list"></div>
+<footer class="seal">
+  <div class="orn" aria-hidden="true">✠</div>
+  <p>Приятного общения! Соблюдайте правила и уважайте друг друга. ❤️</p>
+</footer>
+</main>
+<script>
+var S=[
+["⚔️","Конфликты и провокации",[
+"1.1. Ссора между участниками — мут обеих сторон от 1 часа до 1 дня на усмотрение администрации.",
+"1.2. Намеренная провокация конфликта — мут от 1 часа до 3 дней.",
+"1.3. Разжигание конфликтов, намеренное создание напряжённой атмосферы — мут от 1 дня до 7 дней."]],
+["🚫","Оскорбления",[
+"2.1. Оскорбление участника чата в любой форме — мут от 1 до 14 дней.",
+"2.2. Оскорбление родителей, родственников или друзей участника — мут от 1 до 14 дней.",
+"2.3. Унижение, травля, насмешки и систематические нападки на участника — мут от 3 до 14 дней.",
+"2.4. Угрозы участникам чата — мут от 7 до 30 дней или бан.",
+"2.5. Оскорбления с использованием завуалированных слов, намёков и обхода фильтров также считаются нарушением."]],
+["📢","Спам и флуд",[
+"3.1. Спам сообщениями, символами, одинаковыми фразами — мут от 1 часа до 3 дней.",
+"3.2. Флуд (большое количество сообщений подряд без необходимости) — предупреждение или мут от 1 часа до 1 дня.",
+"3.3. Реклама сторонних чатов, каналов и ресурсов без разрешения администрации — мут от 1 до 7 дней.",
+"3.4. Массовые упоминания участников и намеренное засорение чата — мут от 1 часа до 3 дней."],
+'<p class="note">Боты не учитываются, если их использование разрешено администрацией.</p>'],
+["🔞","Запрещённый контент",[
+"4.1. Отправка материалов 18+ — мут на 1 час или бан до 30 дней.",
+"4.2. Отправка стикеров 18+ — мут на 1 час или бан до 30 дней.",
+"4.3. Распространение шокирующего, жестокого или неприемлемого контента — мут от 1 до 14 дней или бан."]],
+["👮","Администрация",[
+"5.1. Оскорбление администрации — бан навсегда без возможности разбана.",
+"5.2. Неуважительное поведение и намеренные провокации администрации — мут от 1 до 14 дней.",
+"5.3. Выдача себя за администратора или модератора — бан от 7 дней до навсегда.",
+"5.4. Игнорирование требований администрации — мут от 1 до 7 дней или бан.",
+"5.5. Распространение ложной информации от имени администрации — бан на усмотрение администрации."]],
+["⚠️","Дополнительные нарушения",[
+"6.1. Обход мута с другого аккаунта — продление наказания или бан.",
+"6.2. Создание дополнительных аккаунтов для обхода блокировки — бан навсегда.",
+"6.3. Выдача личной информации участника без его согласия — бан от 7 дней до навсегда.",
+"6.4. Намеренное распространение ложных обвинений в адрес участников — мут от 1 до 7 дней.",
+"6.5. Злоупотребление жалобами и намеренная отправка ложных доказательств — предупреждение или мут от 1 до 3 дней.",
+"6.6. Обход правил через завуалированные выражения, картинки, стикеры и другие способы не освобождает от наказания."]],
+["📩","Жалобы и обращения",[],
+'<p>Если вы заметили нарушение правил или столкнулись с неподобающим поведением участника, обращайтесь к администрации.</p><p>По всем жалобам на участников:</p><a class="contact" id="adm" href="https://t.me/SilentRagex">@SilentRagex</a><p class="note">При обращении желательно прикладывать доказательства (скриншоты или ссылки на сообщения).</p>'],
+["⚖️","Заключение",[
+"8.1. Администрация оставляет за собой право выбирать степень наказания в зависимости от тяжести нарушения.",
+"8.2. При повторном нарушении наказание может быть увеличено.",
+"8.3. За особо тяжёлые нарушения администрация вправе выдать бан без предварительных предупреждений.",
+"8.4. Незнание правил не освобождает от ответственности."]]
+];
+var R=["01","02","03","04","05","06","07","08"];
+var ICONS=[
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.5 8.5 21 9l-4.8 4 1.5 6-5.7-3.2L6.3 19l1.5-6L3 9l6.5-.5L12 3Z"/></svg>',
+'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>',
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8m-8 4h5"/></svg>',
+'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 8l8 8m0-8-8 8"/></svg>',
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>',
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="m8 9 4 3 4-3"/></svg>',
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></svg>'
+];
+function row(s){
+  var m=s.match(/^(\d+\.\d+)\.\s+(.*)$/),t=m[2],p="",k=t.lastIndexOf(" — ");
+  if(k>0){p=t.slice(k+3);t=t.slice(0,k)}
+  return '<li><b>'+m[1]+'</b><div>'+t+(p?'<span class="pen '+(/бан/.test(p)?'ban':'mute')+'">'+p+'</span>':'')+'</div></li>';
+}
+document.getElementById("list").innerHTML=S.map(function(s,i){
+  return '<details open><summary><span class="num">'+R[i]+'</span><h2><span class="ic">'+s[0]+'</span> '+s[1]+'</h2></summary>'
+    +(s[2].length?'<ul>'+s[2].map(row).join("")+'</ul>':'')
+    +(s[3]?'<div class="extra">'+s[3]+'</div>':'')+'</details>';
+}).join("");
+(function(){var h="",i,z;for(i=0;i<14;i++){z=2+Math.random()*3;h+='<i style="left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(10+Math.random()*10)+'s;animation-delay:-'+(Math.random()*16)+'s"></i>'}document.getElementById("embers").innerHTML=h})();
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){
+  try{tg.ready();tg.expand();tg.setHeaderColor("#070710");tg.setBackgroundColor("#070710")}catch(e){}
+  document.getElementById("adm").addEventListener("click",function(e){
+    e.preventDefault();
+    try{tg.openTelegramLink("https://t.me/SilentRagex")}catch(x){location.href="https://t.me/SilentRagex"}
+  });
+}
+</script>
+</body>
+</html>
