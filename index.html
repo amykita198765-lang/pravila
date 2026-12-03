@@ -208,7 +208,7 @@ footer{color:rgba(255,255,255,.82)}
 .visit-icon svg{width:100%;height:100%}
 .visit-label{color:rgba(255,255,255,.72);font-weight:500}
 .visit-divider{width:1px;height:17px;background:rgba(255,255,255,.22)}
-.visit-value{display:block;width:auto;min-width:24px;height:20px;max-width:180px;object-fit:contain;filter:brightness(0) invert(1)}
+.visit-value{display:inline-block;min-width:24px;color:#fff;font-weight:700;line-height:1.2}.visit-value div{border:0!important;background:transparent!important;color:#fff!important;padding:0!important;font:inherit!important}
 @media(max-width:600px){.visit-glass{margin-top:17px;padding:9px 13px;font-size:.82rem}}
 
 </style>
@@ -223,7 +223,7 @@ footer{color:rgba(255,255,255,.82)}
     <span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
     <span class="visit-label">Просмотров сайта</span>
     <span class="visit-divider" aria-hidden="true"></span>
-    <img class="visit-value" id="site-counter" src="https://dajjcjnff.goatcounter.com/counter//index.html.svg" alt="Число просмотров" loading="lazy">
+    <span class="visit-value" id="site-counter">…</span>
   </div>
   <nav class="links" aria-label="Telegram-каналы">
     <a class="link-btn" href="https://t.me/silentragexx" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m21 3-7.2 18-3.8-7-7-3.8L21 3Z"/><path d="m10 14 5-5"/></svg>Основной ТГК</a>
@@ -336,6 +336,6 @@ for(let i=0;i<34;i++){
  snow.appendChild(f);
 }
 </script>
-<script data-goatcounter="https://dajjcjnff.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://dajjcjnff.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="goatcounter.visit_count({append: '#site-counter', path: '/pravila/', type: 'html', no_branding: true})"></script>
 </body>
 </html>
