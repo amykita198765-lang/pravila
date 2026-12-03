@@ -336,6 +336,23 @@ for(let i=0;i<34;i++){
  snow.appendChild(f);
 }
 </script>
-<script data-goatcounter="https://dajjcjnff.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="goatcounter.visit_count({append: '#site-counter', path: '/pravila/', type: 'html', no_branding: true})"></script>
+<script data-goatcounter="https://dajjcjnff.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  function showVisitCount() {
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      window.goatcounter.visit_count({
+        append: '#site-counter',
+        path: '/pravila/',
+        type: 'html',
+        no_branding: true
+      });
+    } else {
+      setTimeout(showVisitCount, 100);
+    }
+  }
+  showVisitCount();
+})();
+</script>
 </body>
 </html>
